@@ -7,8 +7,8 @@
 # the test/dev infrastructure that lives in the parent repository.
 #
 # To rename this library, change the project name below and rename:
-#   - include/mylib.h -> include/<new_name>.h
-#   - src/mylib.c -> src/<new_name>.c (if using single-module convention)
+#   - include/ag_geo_coord.h -> include/<new_name>.h
+#   - src/ag_geo_coord.c -> src/<new_name>.c (if using single-module convention)
 #
 # All CMake targets, exports, and install paths automatically follow the new
 # project name via ${PROJECT_NAME}.
@@ -16,9 +16,9 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(mylib
-    VERSION 3.3.2
-    DESCRIPTION "Example library with unit testing template"
+project(ag_geo_coord
+    VERSION 0.1.0
+    DESCRIPTION "Data structures and functions for handling geographic coordinates based on the WGS84 datum (World Geodetic System 1984), the standard coordinate system used by GPS satellites."
     LANGUAGES C
 )
 
@@ -48,11 +48,11 @@ set(WARNING_FLAGS
 )
 
 set(${PROJECT_NAME_UPPER}_SOURCES
-    src/mylib.c
+    src/ag_geo_coord.c
 )
 
 set(${PROJECT_NAME_UPPER}_HEADERS
-    include/mylib.h
+    include/ag_geo_coord.h
 )
 
 add_library(${PROJECT_NAME} ${${PROJECT_NAME_UPPER}_SOURCES} ${${PROJECT_NAME_UPPER}_HEADERS})

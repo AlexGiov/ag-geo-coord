@@ -63,7 +63,7 @@ target_compile_options(cmocka PRIVATE
 
 # Auto-detect test files and create executables
 # For now, using explicit declaration
-set(TEST_MODULE_NAME "mylib")
+set(TEST_MODULE_NAME "ag_geo_coord")
 
 add_executable(test_${TEST_MODULE_NAME}
     unit/test_${TEST_MODULE_NAME}.c

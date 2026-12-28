@@ -1,14 +1,14 @@
 /**
- * @file mylib.h
- * @brief mylib library public API
+ * @file ag_geo_coord.h
+ * @brief ag_geo_coord library public API
  *
  * This is a simple example library to demonstrate the unit testing template.
  */
 
-#ifndef MYLIB_H
-#define MYLIB_H
+#ifndef AG_GEO_COORD_H
+#define AG_GEO_COORD_H
 
-#include "mylib_config.h"
+#include "ag_geo_coord_config.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -54,4 +54,4 @@ int divide(int a, int b);
 }
 #endif
 
-#endif /* MYLIB_H */
+#endif /* AG_GEO_COORD_H */

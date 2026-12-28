@@ -1,10 +1,10 @@
 /**
- * @file mylib_config.h.template
- * @brief Configuration template for mylib library
+ * @file ag_geo_coord_config.h.template
+ * @brief Configuration template for ag_geo_coord library
  *
  * INSTRUCTIONS:
  * 1. Copy this file to your application's config directory:
- *    cp config/mylib_config.h.template <your_app>/cfg/mylib_config.h
+ *    cp config/ag_geo_coord_config.h.template <your_app>/cfg/ag_geo_coord_config.h
  *
  * 2. Add your config directory to include path in CMakeLists.txt:
  *    target_include_directories(your_app PRIVATE ${CMAKE_SOURCE_DIR}/cfg)
@@ -14,8 +14,8 @@
  * 4. The library will use these settings at compile time
  */
 
-#ifndef MYLIB_CONFIG_H
-#define MYLIB_CONFIG_H
+#ifndef AG_GEO_COORD_CONFIG_H
+#define AG_GEO_COORD_CONFIG_H
 
 /**
  * @name Behavior
@@ -23,7 +23,7 @@
  */
 
 /**
- * @def MYLIB_DIV_BY_ZERO_RETURN
+ * @def AG_GEO_COORD_DIV_BY_ZERO_RETURN
  * @brief Value returned by divide() when the divisor is 0.
  *
  * Common options:
@@ -31,8 +31,8 @@
  * - -1: error indicator
  * - INT_MAX or INT_MIN: saturate to boundary values
  */
-#ifndef MYLIB_DIV_BY_ZERO_RETURN
-#define MYLIB_DIV_BY_ZERO_RETURN 0
+#ifndef AG_GEO_COORD_DIV_BY_ZERO_RETURN
+#define AG_GEO_COORD_DIV_BY_ZERO_RETURN 0
 #endif
 
 /** @} */
@@ -43,7 +43,7 @@
  */
 
 /**
- * @def MYLIB_ENABLE_ASSERTIONS
+ * @def AG_GEO_COORD_ENABLE_ASSERTIONS
  * @brief Enable runtime assertions for parameter validation.
  *
  * Useful during development, disable in production for performance.
@@ -52,24 +52,24 @@
  * - validates input ranges
  * - asserts internal state consistency
  */
-/* #define MYLIB_ENABLE_ASSERTIONS */
+/* #define AG_GEO_COORD_ENABLE_ASSERTIONS */
 
 /**
- * @def MYLIB_CHECK_OVERFLOW
+ * @def AG_GEO_COORD_CHECK_OVERFLOW
  * @brief Enable integer overflow detection in math operations.
  *
  * @warning Adds runtime overhead.
  */
-/* #define MYLIB_CHECK_OVERFLOW */
+/* #define AG_GEO_COORD_CHECK_OVERFLOW */
 
 /**
- * @def MYLIB_ENABLE_LOGGING
+ * @def AG_GEO_COORD_ENABLE_LOGGING
  * @brief Enable internal logging for debugging.
  *
  * Requires external logging functions to be provided.
  */
-/* #define MYLIB_ENABLE_LOGGING */
+/* #define AG_GEO_COORD_ENABLE_LOGGING */
 
 /** @} */
 
-#endif /* MYLIB_CONFIG_H */
+#endif /* AG_GEO_COORD_CONFIG_H */

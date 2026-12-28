@@ -18,9 +18,9 @@
 
 cmake_minimum_required(VERSION 3.10)
 
-project(mylib
-    VERSION 3.3.2
-    DESCRIPTION "Example library with unit testing template"
+project(ag_geo_coord
+    VERSION 0.1.0
+    DESCRIPTION "Data structures and functions for handling geographic coordinates based on the WGS84 datum (World Geodetic System 1984), the standard coordinate system used by GPS satellites."
     LANGUAGES C
 )
 

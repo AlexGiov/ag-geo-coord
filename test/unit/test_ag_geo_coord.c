@@ -1,6 +1,6 @@
 /**
- * @file test_mylib.c
- * @brief Unit tests for mylib library
+ * @file test_ag_geo_coord.c
+ * @brief Unit tests for ag_geo_coord library
  *
  * This demonstrates basic unit testing with cmocka.
  */
@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "mylib.h"
+#include "ag_geo_coord.h"
 
 /* Test fixtures */
 static int setup(void** state) {
