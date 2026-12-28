@@ -13,19 +13,29 @@
 #ifndef AG_GEO_COORD_CONFIG_H
 #define AG_GEO_COORD_CONFIG_H
 
-#include "ag_fixedpoint.h"
-
-typedef ag_fixedpoint_float_t ag_geo_float_t;
-
 /**
- * @name Behavior
+ * @name Coordinates
  * @{
  */
 
 /**
- * @name Diagnostics
- * @{
+ * @def AG_GEO_COORD_RESOLUTION
+ * @brief Resolution of latitude and longitude, as a negative power of ten of a degree
+ *
+ * Possible values:
+ * - 7: units of 1e-7 degrees (about 11 mm on the ground), stored in int32_t.
+ *      The native resolution of most receivers (for example u-blox NAV-PVT).
+ * - 9: units of 1e-9 degrees (about 0.11 mm), stored in int64_t.
+ *      Keeps the high-precision output of RTK receivers (for example u-blox
+ *      NAV-HPPOSLLH) without loss. Points take twice the memory.
+ *
+ * Calculations work on 32-bit differences of coordinates in both cases.
+ *
+ * @note Default: 7. The unit tests are also built with 9 (see test/CMakeLists.txt).
  */
+#ifndef AG_GEO_COORD_RESOLUTION
+#define AG_GEO_COORD_RESOLUTION 7
+#endif
 
 /** @} */
 

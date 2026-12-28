@@ -49,6 +49,10 @@ set(WARNING_FLAGS
 
 set(${PROJECT_NAME_UPPER}_SOURCES
     src/ag_geo_coord.c
+    src/ag_geo_frame.c
+    src/ag_geo_line.c
+    src/ag_geo_area.c
+    src/ag_geo_format.c
 )
 
 set(${PROJECT_NAME_UPPER}_HEADERS
@@ -57,9 +61,15 @@ set(${PROJECT_NAME_UPPER}_HEADERS
 
 add_library(${PROJECT_NAME} ${${PROJECT_NAME_UPPER}_SOURCES} ${${PROJECT_NAME_UPPER}_HEADERS})
 
-if(TARGET ag_fixedpoint)
-    target_link_libraries(${PROJECT_NAME} PUBLIC ag_fixedpoint)
+# All fixed-point arithmetic comes from the ag_fixedpoint library, which the
+# consuming project must add before this one (add_subdirectory or FetchContent).
+if(NOT TARGET ag_fixedpoint)
+    message(FATAL_ERROR
+        "${PROJECT_NAME} requires the ag_fixedpoint library.\n"
+        "  Add it before ${PROJECT_NAME}, so that the target 'ag_fixedpoint' exists\n"
+        "  (see the Integration section of the README).")
 endif()
+target_link_libraries(${PROJECT_NAME} PUBLIC ag_fixedpoint)
 
 target_include_directories(${PROJECT_NAME}
     PUBLIC

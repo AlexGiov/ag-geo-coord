@@ -60,7 +60,13 @@ set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
 # see README_LIBRARY_STRUCTURE.md): point mylib at it before adding the subdirectory.
 set(AG_FIXEDPOINT_CONFIG_DIR "${CMAKE_SOURCE_DIR}/cfg"
     CACHE PATH "Directory containing ag_fixedpoint_config.h" FORCE)
-add_subdirectory(external/ag-fixedpoint)
+
+# Dependency: ag-fixedpoint. The vendored copy is used by default; set this to
+# the mylib/ folder of a local checkout to develop both libraries together
+# (for example from a preset in CMakeUserPresets.json, which is not versioned).
+set(AG_FIXEDPOINT_DIR "${CMAKE_SOURCE_DIR}/external/ag-fixedpoint"
+    CACHE PATH "Directory containing the ag-fixedpoint library")
+add_subdirectory(${AG_FIXEDPOINT_DIR} ${CMAKE_BINARY_DIR}/ag-fixedpoint)
 
 set(${PROJECT_NAME_UPPER}_CONFIG_DIR "${CMAKE_SOURCE_DIR}/cfg"
     CACHE PATH "Directory containing ${PROJECT_NAME}_config.h" FORCE)

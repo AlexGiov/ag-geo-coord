@@ -60,56 +60,97 @@ target_compile_options(cmocka PRIVATE
 # ==============================================================================
 # NOTE: Test executable naming convention: test_<module_name>
 # After renaming library, update this section or use rename-library.ps1 script
+#
+# The tests are built twice from the same sources:
+#   test_<module>      links the library as configured in cfg/ (resolution 1e-7 degrees)
+#   test_<module>_e9   links a second build of the library sources with resolution 1e-9 degrees
 
-# Auto-detect test files and create executables
-# For now, using explicit declaration
 set(TEST_MODULE_NAME "ag_geo_coord")
 
-add_executable(test_${TEST_MODULE_NAME}
+set(TEST_SOURCES
     unit/test_${TEST_MODULE_NAME}.c
+    unit/test_ag_geo_frame.c
+    unit/test_ag_geo_line.c
+    unit/test_ag_geo_area.c
 )
 
-target_link_libraries(test_${TEST_MODULE_NAME}
+# The library sources again, with the other resolution
+get_target_property(LIB_SOURCE_DIR ${LIB_NAME} SOURCE_DIR)
+get_target_property(LIB_SOURCES ${LIB_NAME} SOURCES)
+set(LIB_E9_SOURCES "")
+foreach(LIB_SOURCE ${LIB_SOURCES})
+    if(LIB_SOURCE MATCHES "\\.c$")
+        list(APPEND LIB_E9_SOURCES "${LIB_SOURCE_DIR}/${LIB_SOURCE}")
+    endif()
+endforeach()
+
+add_library(${LIB_NAME}_e9 STATIC ${LIB_E9_SOURCES})
+target_compile_definitions(${LIB_NAME}_e9 PUBLIC AG_GEO_COORD_RESOLUTION=9)
+target_include_directories(${LIB_NAME}_e9
+    PUBLIC
+        $<TARGET_PROPERTY:${LIB_NAME},INTERFACE_INCLUDE_DIRECTORIES>
     PRIVATE
-        ${LIB_NAME}  # Uses project name automatically
-        cmocka
+        ${LIB_SOURCE_DIR}/src/private
 )
-
-target_include_directories(test_${TEST_MODULE_NAME}
-    PRIVATE
-        ${CMAKE_SOURCE_DIR}/mylib/include
-        ${CMAKE_SOURCE_DIR}/test/fixtures
-        ${CMAKE_SOURCE_DIR}/test/mocks
-)
-
-# Code coverage for tests
-if(MINGW)
-    # Avoid picking a different libwinpthread-1.dll from PATH when the test is run
-    # outside the toolchain shell (cmocka's TLS/clock support depends on winpthreads)
-    target_link_options(test_${TEST_MODULE_NAME} PRIVATE -static)
-endif()
-
+target_link_libraries(${LIB_NAME}_e9 PUBLIC ag_fixedpoint)
+target_compile_options(${LIB_NAME}_e9 PRIVATE -Wall -Wextra -Wpedantic -Wformat=2 -Wno-unused-parameter)
 if(ENABLE_COVERAGE)
-    target_compile_options(test_${TEST_MODULE_NAME} PRIVATE --coverage)
-    target_link_options(test_${TEST_MODULE_NAME} PRIVATE --coverage)
+    target_compile_options(${LIB_NAME}_e9 PRIVATE --coverage)
+    target_link_options(${LIB_NAME}_e9 PRIVATE --coverage)
 endif()
 
-# ==============================================================================
-# CTest integration
-# ==============================================================================
+# The reference values of some tests come from the C math library (a separate library on Linux)
+find_library(MATH_LIBRARY m)
 
-# Register test with CTest
-add_test(
-    NAME test_${TEST_MODULE_NAME}
-    COMMAND test_${TEST_MODULE_NAME}
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
-)
+set(TEST_TARGETS "")
+foreach(TEST_VARIANT "" "_e9")
+    set(TEST_TARGET test_${TEST_MODULE_NAME}${TEST_VARIANT})
+    list(APPEND TEST_TARGETS ${TEST_TARGET})
 
-# Test properties
-set_tests_properties(test_${TEST_MODULE_NAME} PROPERTIES
-    TIMEOUT 30
-    LABELS "unit;${TEST_MODULE_NAME}"
-)
+    add_executable(${TEST_TARGET} ${TEST_SOURCES})
+
+    target_link_libraries(${TEST_TARGET}
+        PRIVATE
+            ${LIB_NAME}${TEST_VARIANT}  # Uses project name automatically
+            cmocka
+    )
+    if(MATH_LIBRARY)
+        target_link_libraries(${TEST_TARGET} PRIVATE ${MATH_LIBRARY})
+    endif()
+
+    target_include_directories(${TEST_TARGET}
+        PRIVATE
+            ${CMAKE_SOURCE_DIR}/mylib/include
+            ${CMAKE_SOURCE_DIR}/mylib/src/private  # the tests check the internal constants
+            ${CMAKE_SOURCE_DIR}/test/unit
+    )
+
+    target_compile_options(${TEST_TARGET} PRIVATE -Wall -Wextra -Wpedantic)
+
+    if(MINGW)
+        # Avoid picking a different libwinpthread-1.dll from PATH when the test is run
+        # outside the toolchain shell (cmocka's TLS/clock support depends on winpthreads)
+        target_link_options(${TEST_TARGET} PRIVATE -static)
+    endif()
+
+    # Code coverage for tests
+    if(ENABLE_COVERAGE)
+        target_compile_options(${TEST_TARGET} PRIVATE --coverage)
+        target_link_options(${TEST_TARGET} PRIVATE --coverage)
+    endif()
+
+    # Register test with CTest
+    add_test(
+        NAME ${TEST_TARGET}
+        COMMAND ${TEST_TARGET}
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    )
+
+    set_tests_properties(${TEST_TARGET} PROPERTIES
+        TIMEOUT 30
+        LABELS "unit;${TEST_MODULE_NAME}"
+    )
+endforeach()
 
 # ==============================================================================
 # Custom test targets
@@ -118,7 +159,7 @@ set_tests_properties(test_${TEST_MODULE_NAME} PROPERTIES
 # Custom target: run all tests with verbose output
 add_custom_target(check
     COMMAND ${CMAKE_CTEST_COMMAND} --verbose --output-on-failure
-    DEPENDS test_${TEST_MODULE_NAME}
+    DEPENDS ${TEST_TARGETS}
     COMMENT "Running all unit tests..."
 )
 
@@ -138,7 +179,7 @@ if(ENABLE_COVERAGE)
             COMMAND ${GENHTML_EXECUTABLE} coverage_filtered.info --output-directory coverage_html
             COMMAND ${CMAKE_COMMAND} -E echo "Coverage report generated in: coverage_html/index.html"
             WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-            DEPENDS test_${TEST_MODULE_NAME}
+            DEPENDS ${TEST_TARGETS}
             COMMENT "Generating code coverage report..."
         )
         message(STATUS "Coverage target available: make coverage")
