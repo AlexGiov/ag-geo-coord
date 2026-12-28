@@ -17,23 +17,14 @@
 #ifndef AG_GEO_COORD_CONFIG_H
 #define AG_GEO_COORD_CONFIG_H
 
+#include "ag_fixedpoint.h"
+
+typedef ag_fixedpoint_float_t ag_geo_float_t;
+
 /**
  * @name Behavior
  * @{
  */
-
-/**
- * @def AG_GEO_COORD_DIV_BY_ZERO_RETURN
- * @brief Value returned by divide() when the divisor is 0.
- *
- * Common options:
- * - 0: safe default (no crash, predictable behavior)
- * - -1: error indicator
- * - INT_MAX or INT_MIN: saturate to boundary values
- */
-#ifndef AG_GEO_COORD_DIV_BY_ZERO_RETURN
-#define AG_GEO_COORD_DIV_BY_ZERO_RETURN 0
-#endif
 
 /** @} */
 
@@ -41,34 +32,6 @@
  * @name Diagnostics
  * @{
  */
-
-/**
- * @def AG_GEO_COORD_ENABLE_ASSERTIONS
- * @brief Enable runtime assertions for parameter validation.
- *
- * Useful during development, disable in production for performance.
- * When enabled:
- * - checks for NULL pointers
- * - validates input ranges
- * - asserts internal state consistency
- */
-/* #define AG_GEO_COORD_ENABLE_ASSERTIONS */
-
-/**
- * @def AG_GEO_COORD_CHECK_OVERFLOW
- * @brief Enable integer overflow detection in math operations.
- *
- * @warning Adds runtime overhead.
- */
-/* #define AG_GEO_COORD_CHECK_OVERFLOW */
-
-/**
- * @def AG_GEO_COORD_ENABLE_LOGGING
- * @brief Enable internal logging for debugging.
- *
- * Requires external logging functions to be provided.
- */
-/* #define AG_GEO_COORD_ENABLE_LOGGING */
 
 /** @} */
 

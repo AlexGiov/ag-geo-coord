@@ -57,6 +57,10 @@ set(${PROJECT_NAME_UPPER}_HEADERS
 
 add_library(${PROJECT_NAME} ${${PROJECT_NAME_UPPER}_SOURCES} ${${PROJECT_NAME_UPPER}_HEADERS})
 
+if(TARGET ag_fixedpoint)
+    target_link_libraries(${PROJECT_NAME} PUBLIC ag_fixedpoint)
+endif()
+
 target_include_directories(${PROJECT_NAME}
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

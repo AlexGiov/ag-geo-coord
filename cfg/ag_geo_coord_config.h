@@ -13,49 +13,19 @@
 #ifndef AG_GEO_COORD_CONFIG_H
 #define AG_GEO_COORD_CONFIG_H
 
+#include "ag_fixedpoint.h"
+
+typedef ag_fixedpoint_float_t ag_geo_float_t;
+
 /**
  * @name Behavior
  * @{
  */
 
 /**
- * @def AG_GEO_COORD_DIV_BY_ZERO_RETURN
- * @brief Value returned by divide() when the divisor is 0.
- *
- * For testing, the safe default value of 0 is used.
- */
-#define AG_GEO_COORD_DIV_BY_ZERO_RETURN 0
-
-/** @} */
-
-/**
  * @name Diagnostics
  * @{
  */
-
-/**
- * @def AG_GEO_COORD_ENABLE_ASSERTIONS
- * @brief Enable runtime assertions for parameter validation.
- *
- * Enabled during development and testing.
- */
-#define AG_GEO_COORD_ENABLE_ASSERTIONS
-
-/**
- * @def AG_GEO_COORD_CHECK_OVERFLOW
- * @brief Enable integer overflow detection in math operations.
- *
- * Disabled for performance during testing.
- */
-/* #define AG_GEO_COORD_CHECK_OVERFLOW */
-
-/**
- * @def AG_GEO_COORD_ENABLE_LOGGING
- * @brief Enable internal logging for debugging.
- *
- * Disabled: no logging framework in the test environment.
- */
-/* #define AG_GEO_COORD_ENABLE_LOGGING */
 
 /** @} */
 

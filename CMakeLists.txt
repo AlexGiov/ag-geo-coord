@@ -58,6 +58,10 @@ set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
 # ==============================================================================
 # cfg/ is the dev/test-only configuration (NOT part of the mylib/ deliverable,
 # see README_LIBRARY_STRUCTURE.md): point mylib at it before adding the subdirectory.
+set(AG_FIXEDPOINT_CONFIG_DIR "${CMAKE_SOURCE_DIR}/cfg"
+    CACHE PATH "Directory containing ag_fixedpoint_config.h" FORCE)
+add_subdirectory(external/ag-fixedpoint)
+
 set(${PROJECT_NAME_UPPER}_CONFIG_DIR "${CMAKE_SOURCE_DIR}/cfg"
     CACHE PATH "Directory containing ${PROJECT_NAME}_config.h" FORCE)
 
